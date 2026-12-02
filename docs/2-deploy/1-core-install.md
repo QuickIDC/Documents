@@ -15,6 +15,8 @@ curl -fsSL https://idcgit.opkg.cn/install.sh | sudo bash
 
 要求：**root 权限**、**systemd 发行版**、能访问 GitHub Releases。
 
+一键安装会同时装上命令行工具 `quickidc`（软链到 `/usr/local/bin/quickidc`，并生成 bash 补全），装完可以直接执行 `quickidc host list`。不需要时加 `--no-cli` 跳过；`--uninstall` 会把这个软链一并清掉。命令行工具的下载失败不会中断主控安装，只是少装一个工具。
+
 <details>
 <summary>参数</summary>
 
@@ -26,6 +28,7 @@ curl -fsSL https://idcgit.opkg.cn/install.sh | sudo bash
 | `--data-dir` | 数据目录 | `/var/lib/quickidc` |
 | `--file, -f` | 离线包路径 | 无 |
 | `--firewall` | 自动放行端口（1881/6080/7681） | 关闭 |
+| `--no-cli` | 不安装命令行工具 `quickidc` | 关闭（默认安装） |
 | `--uninstall` | 卸载服务与程序 | — |
 | `--purge` | 卸载时一并删除数据 | 关闭 |
 

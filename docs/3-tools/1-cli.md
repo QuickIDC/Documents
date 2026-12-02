@@ -4,6 +4,8 @@
 
 ## 安装与初始化
 
+用主控一键脚本（`install.sh`）安装时，`quickidc` 会一并装到 `/usr/local/bin`，装完直接跳到下面第二步即可。只装命令行工具时用：
+
 ```bash
 curl -fsSL https://idcgit.opkg.cn/quickidc-install.sh | sh
 quickidc core install          # 安装并启动主控
