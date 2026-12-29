@@ -16,6 +16,7 @@
 | Windows 桌面虚拟机 | VMware Workstation | [Workstation](/deploy/platform/vmware) |
 | 极轻量 MicroVM | SmolVM | [SmolVM](/deploy/platform/smolvm) |
 | 安卓云手机 | MEmu | [MEmu](/deploy/platform/memu) |
+| 已有 OpenQZ / 魔方云主控 | 云主控 API | [虚拟平台 · 云主控对接](/features/platforms) |
 
 ## 部署流程（每个平台通用）
 

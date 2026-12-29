@@ -20,6 +20,8 @@
 | VMware Workstation | `VMWareSetup` | vmrest API，默认 `:8697` |
 | SmolVM（MicroVM） | `SmolVM` | 本地或 SSH |
 | MEmu 模拟器 | `MemuAndroid` | 本机 `memuc`，仅 Windows |
+| OpenQZ（轻舟系统） | `OpenQZ` | 云主控 HTTP/HTTPS API（轻舟兼容接口，`apikey`） |
+| 魔方云 KVM 主控 | `MofangKVM` | 云主控 HTTPS API（`{后台地址}/v1`，`access-token`） |
 
 
 ## 功能地图

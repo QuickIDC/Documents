@@ -16,6 +16,41 @@
 | VMware Workstation | `VMWareSetup` | Windows | vmrest API，默认 `:8697` | 启用 |
 | SmolVM（MicroVM） | `SmolVM` | Linux | 本地或 SSH | 启用 |
 | MEmu 模拟器 | `MemuAndroid` | Windows | 本机 `memuc` | 启用 |
+| OpenQZ（轻舟系统） | `OpenQZ` | 独立主控 | HTTP/HTTPS API（轻舟兼容接口 `/index.php/api/cloud`，`apikey`） | 启用 |
+| 魔方云 KVM 主控 | `MofangKVM` | 独立主控 | HTTPS API（`{后台地址}/v1`，`access-token`） | 启用 |
+
+## 云主控对接
+
+`OpenQZ` 与 `MofangKVM` 把外部云主控当作一种远程主机类型接入，主控只通过对方 API 管理实例，不直接操作 KVM / PVE / Hyper-V 宿主机。
+
+### OpenQZ
+
+| 配置项 | 说明 |
+|---|---|
+| 服务器地址 | OpenQZ 主控地址，如 `panel.example.com:8080` 或 `https://panel.example.com`；驱动自动补 `/index.php/api/cloud`，也可填写完整前缀 |
+| 服务器用户 | 留空（轻舟接口只用 `apikey` 鉴权） |
+| 服务器密码 | OpenQZ「站点设置 → 系统对接 · 小黑财务」生成的轻舟接口密钥 |
+| 服务器端口 | 可选，地址中未写端口时使用（忽略通用默认值 22） |
+| extend_data | 必填 `{"line_id": 线路编号}`；可选 `expire_days`（默认 3650）、`ipnum`（0=NAT，1=公网，不填自动）、`data_disk_gb`、`snapshot` / `backups` / `port_num`、`task_timeout_sec`（默认 600） |
+
+支持：实例发现与扫描、开通、删除、开机关机重启、重装、改密、VNC 控制台跳转、弹性调整（CPU / 整数 GiB 内存 / 出站带宽 / 端口配额）、备份与还原、端口转发（`add_port_host` / `remove_port_host`）。
+
+不支持：PCI/USB 直通、ISO 挂载、数据盘挂载/删除/移交、系统盘扩容、流量配额调整、入站带宽调整、反向代理与快照。
+
+> 开通与写操作返回 `task_id` 后，驱动会轮询 `task_info` 到终态才判定成功；电源类等同步接口等待约 20 秒仍未终态时视为已受理。
+
+### 魔方云 KVM 主控
+
+| 配置项 | 说明 |
+|---|---|
+| 服务器地址 | 魔方云主控后台 API 地址，含端口与后台管理员路径，如 `https://1.2.3.4:8443/HS9eH2z0ot`；驱动请求 `{地址}/v1/...` |
+| 服务器用户 / 密码 | 魔方云后台 API 管理员账号与密码；驱动登录换取 `access-token` 并在过期后自动重登 |
+| 服务器端口 | 可选，地址中未写端口时使用 |
+| extend_data | 必填 `area`（区域 ID）或 `node`（节点 ID）；可选 `store`、`type`（`host` / `lightHost` / `hyperv` / `adsl`）、`ip_num`（默认 1）、`client`、`in_bw` / `out_bw`、`traffic_quota`、`reset_flow_day`、`body_encoding`（`json` 时改用 JSON 请求体）、`task_timeout_sec` |
+
+支持：实例发现与扫描、开通（等待实例创建就绪）、彻底删除、开机/关机/重启/硬关机/硬重启/暂停/恢复、重装、改密、noVNC 控制台地址、ISO 挂载/卸载、备份与还原、CPU/内存/带宽/流量设置。
+
+不支持：PCI/USB 直通、数据盘挂载/删除/移交、系统盘扩容、端口转发、防火墙、反向代理与快照。
 
 ## 能力矩阵
 
@@ -33,6 +68,8 @@
 | Workstation | 虚拟显存 | — | ✅ | ✅ | ✅ | ✅ | noVNC |
 | SmolVM | — | — | — | — | — | — | SSH |
 | MEmu | — | — | — | 以 APK 安装替代 | — | — | ADB |
+| OpenQZ | — | — | — | — | — | 仅出站带宽 | 平台控制台跳转 |
+| 魔方云主控 | — | — | — | ✅ | — | ✅ | noVNC |
 
 ::: warning 口径说明
 「备份」不等于「快照」。主控提供的是基于平台能力的**备份 / 恢复 / 删除备份**（`CreateBackup / RestoreBackup / DeleteBackup`），并未抽象统一的「快照链」接口。是否支持取决于对应驱动实现。
@@ -78,6 +115,8 @@
 | 桌面级测试机 | VirtualBox（本机） |
 | 极轻量 MicroVM | SmolVM（需 KVM + Firecracker/Cloud-Hypervisor） |
 | 安卓云手机 | MEmu（Windows） |
+| 已有 OpenQZ 主控 | OpenQZ |
+| 已有魔方云 KVM 主控 | MofangKVM |
 
 ## 相关页面
 

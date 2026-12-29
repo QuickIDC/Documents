@@ -47,6 +47,10 @@ A host is a node with a virtualization runtime installed and reachable by the co
 | Workstation | `VMWareSetup` | API 8697 |
 | SmolVM | `SmolVM` | local / SSH |
 | MEmu | `MemuAndroid` | local only |
+| OpenQZ | `OpenQZ` | master HTTP/HTTPS API (server password = Lightboat API key; `extend_data.line_id` required) |
+| Mofang KVM Master | `MofangKVM` | master HTTPS API (address includes admin path; `extend_data.area` or `node` required) |
+
+> See [Platforms · Cloud master integration](/en/features/platforms#cloud-master-integration) for required `extend_data` fields and supported operations.
 
 ## CLI
 

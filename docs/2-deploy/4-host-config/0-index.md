@@ -52,6 +52,10 @@
 | Workstation | `VMWareSetup` | API `8697` |
 | SmolVM | `SmolVM` | 本地 / SSH |
 | MEmu | `MemuAndroid` | 仅本机 |
+| OpenQZ | `OpenQZ` | 主控 HTTP/HTTPS API（服务器密码填轻舟接口密钥；`extend_data.line_id` 必填） |
+| 魔方云 KVM 主控 | `MofangKVM` | 主控 HTTPS API（服务器地址含后台路径；`extend_data.area` 或 `node` 必填） |
+
+> 云主控平台的必填 `extend_data` 与支持范围见[虚拟平台 · 云主控对接](/features/platforms#云主控对接)。
 
 ## 用命令行登记
 

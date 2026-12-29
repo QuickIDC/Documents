@@ -29,6 +29,8 @@ QuickIDC manages hosts and instances across multiple virtualization platforms. C
 | VMware Workstation | `VMWareSetup` | vmrest `:8697` |
 | SmolVM | `SmolVM` | local or SSH |
 | MEmu emulator | `MemuAndroid` | local only (Windows) |
+| OpenQZ | `OpenQZ` | cloud master HTTP/HTTPS API (Lightboat-compatible, `apikey`) |
+| Mofang KVM Master | `MofangKVM` | cloud master HTTPS API (`{base}/v1`, `access-token`) |
 
 ## Capabilities
 
